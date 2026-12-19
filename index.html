@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#14203a"><meta name="description" content="NEXORA: 43 free everyday tools that run in your browser. Calculators, converters, text, image and planning tools.">
+<title>NEXORA — Everyday tools that just work</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1f2ee;--pn:#fbfbf8;--ink:#14203a;--mu:#586279;--ln:#d8dbd3;--gd:#f0b429;--gs:#fcefc4;--er:#b3261e;--fc:#2b4fd8}
+body.dark{--bg:#0d1325;--pn:#141c33;--ink:#e9edf8;--mu:#97a2bd;--ln:#27314f;--gs:#352c14;--er:#ff8f86;--fc:#ffd166}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Instrument Sans",system-ui,sans-serif}
+h1,h2,.brand,#clk,#av{font-family:"Bricolage Grotesque","Instrument Sans",sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--fc);outline-offset:2px}
+.sr,.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--pn);padding:8px;z-index:30}
+.top{display:flex;justify-content:space-between;align-items:center;height:64px;padding:0 max(5vw,20px);border-bottom:1px solid var(--ln)}.top div{display:flex;gap:8px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--ink);text-decoration:none}
+.brand i{width:30px;height:30px;border-radius:6px;background:var(--ink);color:var(--gd);display:grid;place-items:center;font-style:normal}
+.ib,.sec{border:1px solid var(--ln);background:transparent;border-radius:6px;padding:8px 12px;font-size:14px;font-weight:600;display:inline-block;text-decoration:none}.ib{font-size:18px;line-height:1;padding:8px 11px}
+.go{border:0;background:var(--ink);color:var(--pn);border-radius:6px;padding:11px 20px;font-weight:700;margin:2px 0 6px}
+main{max-width:1120px;margin:auto;padding:0 24px 40px}
+.hero{padding:64px 0 28px;max-width:780px}
+h1{font-size:clamp(40px,7vw,68px);line-height:1.02;font-weight:800;letter-spacing:-.02em;margin:0 0 16px}
+.lead{color:var(--mu);font-size:18px;margin:0 0 26px;max-width:560px}
+.omni{border:2px solid var(--ink);border-radius:8px;background:var(--pn)}.omni:focus-within{outline:2px solid var(--fc);outline-offset:3px}
+.oin{display:flex;align-items:center;gap:12px;padding:0 16px;height:58px}.oin span{font-size:24px}
+.oin input{flex:1;min-width:0;border:0;background:none;outline:0;font-size:18px}
+kbd{border:1px solid var(--ln);border-radius:4px;padding:1px 7px;color:var(--mu);font:13px monospace}
+#ans{display:flex;align-items:center;gap:14px;padding:12px 16px;border-top:2px solid var(--ink);background:var(--gs)}#ans[hidden]{display:none}
+#ans div{flex:1;min-width:0}#ae{display:block;color:var(--mu);font-size:14px;overflow-wrap:anywhere}#av{font-size:30px;line-height:1.15;font-weight:800;overflow-wrap:anywhere}
+.try{margin:14px 0 0;color:var(--mu);font-size:14px}.try button{background:none;border:0;border-bottom:1px dashed var(--mu);padding:0;margin:0 14px 0 0;font-size:14px}
+h2{font-size:24px;margin:0 0 4px;font-weight:800}
+.bar{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:36px 0 14px;flex-wrap:wrap}.bar p{margin:0;color:var(--mu);font-size:14px}
+.tabs{display:flex;gap:20px;overflow-x:auto;max-width:100%}.tabs button{border:0;background:none;padding:8px 0;color:var(--mu);border-bottom:2px solid transparent;white-space:nowrap;font-weight:600}
+.tabs button[aria-pressed=true]{color:var(--ink);border-color:var(--gd)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chips button{border:1px solid var(--ln);background:var(--pn);border-radius:20px;padding:6px 13px;font-size:14px}
+#sc h3{font-size:14px;color:var(--mu);margin:20px 0 8px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);column-gap:32px;border-top:2px solid var(--ink)}
+.tool{position:relative;border-bottom:1px solid var(--ln)}
+.open{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:none;border:0;padding:15px 46px 15px 6px}.open:hover{background:var(--pn)}
+.gl{flex:none;width:38px;height:38px;border-radius:6px;background:var(--gs);display:grid;place-items:center;font-size:17px;font-weight:700}
+.open b{display:block}.open small{display:block;color:var(--mu);font-size:13px;line-height:1.35}
+.star{position:absolute;right:4px;top:50%;transform:translateY(-50%);border:0;background:none;font-size:20px;color:var(--mu);padding:8px}.star.on{color:#d79a00}
+.note{border-left:3px solid var(--gd);padding:2px 0 2px 16px;color:var(--mu);margin:48px 0 28px;max-width:700px;font-size:14px}.note b{color:var(--ink)}
+footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:18px;border-top:1px solid var(--ln);color:var(--mu);font-size:13px}
+.md{position:fixed;inset:0;background:#0a1124cc;display:flex;align-items:center;justify-content:center;padding:16px;z-index:10}.md[hidden]{display:none}
+.mp{width:min(600px,100%);max-height:92vh;overflow:auto;background:var(--pn);border-radius:10px;padding:22px;animation:up .18s ease-out}@keyframes up{from{transform:translateY(14px);opacity:0}}
+.mh{display:flex;justify-content:space-between;gap:12px;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--ln)}.mh small{color:var(--mu)}.mh h2{margin:0}.mh p{margin:4px 0 0;color:var(--mu);font-size:14px}
+.field{display:grid;gap:6px;margin-bottom:14px}.field label{font-size:13px;font-weight:600;color:var(--mu)}
+input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--ln);border-radius:6px;padding:11px 12px}
+textarea{min-height:130px;resize:vertical}input[type=color]{height:56px;padding:4px}input[type=range]{padding:0}
+.chk{display:flex;gap:10px;align-items:center;margin-bottom:14px}.chk input{width:auto}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.res{position:relative;margin-top:12px}.res[hidden]{display:none}
+.out{background:var(--gs);border-radius:6px;padding:14px 78px 14px 14px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;max-height:50vh;overflow:auto}
+.out.err{background:none;border-left:3px solid var(--er);color:var(--er);border-radius:0;padding-right:14px}
+.cp{position:absolute;right:8px;top:8px;padding:5px 10px;font-size:13px;background:var(--pn)}.cp[hidden]{display:none}
+#nt{color:var(--mu);font-size:13px;margin:8px 0 0}
+.pv{max-width:100%;max-height:220px;display:block;margin-bottom:10px;border-radius:4px}.out canvas{display:block;margin-bottom:12px;max-width:100%;height:auto}
+#clk{font-size:64px;line-height:1;font-weight:800;text-align:center;margin:10px 0 18px;font-variant-numeric:tabular-nums}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}.hint{color:var(--mu);font-size:14px;margin:14px 0 8px}
+.tl{list-style:none;padding:0;margin:14px 0}.tl li{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--ln)}.tl span{flex:1;overflow-wrap:anywhere}.tl li.d span{text-decoration:line-through;color:var(--mu)}.tl input{width:auto}.tl button{border:0;background:none;color:var(--mu);font-size:20px}
+.addrow{display:flex;gap:8px}.addrow input{flex:1}.addrow .go{margin:0}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--pn);padding:10px 16px;border-radius:6px;opacity:0;pointer-events:none;transition:.2s;z-index:20}#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){main{padding:0 16px 32px}.hero{padding-top:40px}.grid{grid-template-columns:1fr}.md{align-items:flex-end;padding:0}.mp{border-radius:14px 14px 0 0;max-height:94vh}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body><a class="skip" href="#grid">Skip to tools</a>
+<header class="top"><a class="brand" href="#" aria-label="NEXORA home"><i>N</i>NEXORA</a><div><button id="th" class="ib" aria-label="Switch light or dark theme">◐</button><button id="ins" class="sec" hidden>Install app</button></div></header>
+<main>
+<section class="hero"><h1>The small jobs,<br>done in seconds.</h1>
+<p class="lead">Type a sum or a conversion right here, or search for a tool. Everything runs in your browser, with no sign-up.</p>
+<div class="omni"><label for="q" class="sr">Search tools, or type a calculation</label><div class="oin"><span aria-hidden="true">⌕</span><input id="q" placeholder="Try 18500 + 18%  or  5 km to miles" autocomplete="off" enterkeyhint="go"><kbd aria-hidden="true">/</kbd></div>
+<div id="ans" hidden><div><span id="ae"></span><b id="av"></b></div><button id="ac" class="sec">Copy</button></div></div>
+<p class="try">Try: <button data-q="18500 + 18%">18500 + 18%</button><button data-q="2 acre to cent">2 acre to cent</button><button data-q="72 kg to lb">72 kg to lb</button><button data-q="emi">emi</button></p></section>
+<section id="sc" hidden><h3>Pinned and recent</h3><div id="sl" class="chips"></div></section>
+<section class="bar"><div><h2 id="st">All tools</h2><p id="rc"></p></div><div id="tabs" class="tabs"></div></section>
+<section id="grid" class="grid" aria-live="polite"></section>
+<p class="note"><b>Where your data goes.</b> Text, files and images are processed on your device and never uploaded. Two things do touch the internet: the fonts on this page, and the QR maker, which downloads a small open-source library the first time. Notes, checklist and pinned tools are saved in this browser only, so clearing site data erases them.</p>
+<footer><span>NEXORA. Free tools for everyone.</span><span>© <span id="yr"></span> NEXORA</span></footer></main>
+<div id="md" class="md" hidden><div id="mp" class="mp" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="mh"><div><small id="mc"></small><h2 id="mt"></h2><p id="mdsc"></p></div><button id="cl" class="ib" aria-label="Close">×</button></div><div id="mb"></div></div></div>
+<div id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],BASE=document.title;
+const LS={get(k,d){try{return JSON.parse(localStorage.getItem("nx-"+k))??d}catch{return d}},set(k,v){try{localStorage.setItem("nx-"+k,JSON.stringify(v))}catch{}}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const N=(x,m)=>{x=parseFloat(x);if(isNaN(x))throw Error(m);return x};
+const f2=x=>x.toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
+const fm=x=>(+x.toPrecision(12)).toLocaleString("en-IN",{maximumFractionDigits:6});
+const L=s=>s.split(/\r?\n/),kb=n=>n>1048576?(n/1048576).toFixed(2)+" MB":Math.round(n/1024)+" KB";
+const OPT=a=>a.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join("");
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),1800)}
+function cp(t){(navigator.clipboard?.writeText(t)||Promise.reject()).then(()=>toast("Copied"),()=>{const x=document.createElement("textarea");x.value=t;document.body.append(x);x.select();try{document.execCommand("copy");toast("Copied")}catch{toast("Could not copy. Select the text and copy it by hand.")}x.remove()})}
+const ri=n=>{let b=new Uint32Array(1),lim=Math.floor(2**32/n)*n;do crypto.getRandomValues(b);while(b[0]>=lim);return b[0]%n};
+
+/* Calculator: safe parser, understands 200 + 10% as 220 */
+function calc(src){const s=src.replace(/×/g,"*").replace(/÷/g,"/").replace(/[,\s]/g,"");if(!s||/[^0-9+\-*/().%^]/.test(s))throw Error("Use numbers and + − × ÷ ( ) % ^ only.");let i=0,pf=false;const pk=()=>s[i];
+function prim(){let v;if(pk()==="("){i++;v=add();if(s[i++]!==")")throw Error("Close the bracket )")}else if(pk()==="-"){i++;return -pow()}else if(pk()==="+"){i++;return pow()}else{let m=/^(\d+\.?\d*|\.\d+)/.exec(s.slice(i));if(!m)throw Error("Check the expression");i+=m[0].length;v=+m[0]}pf=false;while(pk()==="%"){i++;v/=100;pf=true}return v}
+function pow(){let v=prim();if(pk()==="^"){i++;v=Math.pow(v,pow());pf=false}return v}
+function mul(){let v=pow();while(pk()==="*"||pk()==="/"){let o=s[i++],r=pow();v=o==="*"?v*r:v/r;pf=false}return v}
+function add(){let v=mul();while(pk()==="+"||pk()==="-"){let o=s[i++],r=mul();if(pf)r=v*r;v=o==="+"?v+r:v-r;pf=false}return v}
+let v=add();if(i<s.length)throw Error("Check the expression");if(!Number.isFinite(v))throw Error("That can't be calculated");return v}
+
+/* Units */
+const U={length:{mm:.001,cm:.01,m:1,km:1e3,in:.0254,ft:.3048,yd:.9144,mi:1609.344},mass:{mg:1e-6,g:.001,kg:1,t:1e3,oz:.028349523,lb:.45359237},area:{sqft:.09290304,sqm:1,cent:40.468564224,acre:4046.8564224,ha:1e4,sqkm:1e6},volume:{ml:.001,l:1,tsp:.00492892159,tbsp:.0147867648,cup:.2365882365,gal:3.785411784},speed:{kmh:1,mph:1.609344,ms:3.6,kn:1.852},data:{b:1,kb:1024,mb:1048576,gb:1073741824,tb:1099511627776},time:{s:1,min:60,h:3600,day:86400,week:604800}};
+const LB={c:"°C",f:"°F",k:"K"},lab=u=>LB[u]||u,K=new Set(["c","f","k",...Object.values(U).flatMap(Object.keys)]);
+const A={mile:"mi",kilometer:"km",kilometre:"km",meter:"m",metre:"m",foot:"ft",feet:"ft",inch:"in",inches:"in",pound:"lb",lbs:"lb",gram:"g",kilogram:"kg",celsius:"c",fahrenheit:"f","°c":"c","°f":"f",litre:"l",liter:"l",gallon:"gal",hour:"h",hr:"h",minute:"min",second:"s",sec:"s","km/h":"kmh",kph:"kmh","m/s":"ms",hectare:"ha",gigabyte:"gb",megabyte:"mb",kilobyte:"kb",terabyte:"tb",ounce:"oz",tonne:"t"};
+const nu=u=>{u=u.toLowerCase();let a=A[u]||u;if(!K.has(a)&&u.endsWith("s"))a=A[u.slice(0,-1)]||u.slice(0,-1);return a};
+function conv(v,f,t){if(f.length==1&&t.length==1&&"cfk".includes(f)&&"cfk".includes(t)){let c=f==="c"?v:f==="f"?(v-32)*5/9:v-273.15;return t==="c"?c:t==="f"?c*9/5+32:c+273.15}for(const k in U)if(U[k][f]&&U[k][t])return v*U[k][f]/U[k][t];throw Error("Pick two units of the same kind, like km and miles.")}
+const UO=Object.entries(U).map(([k,o])=>`<optgroup label="${k[0].toUpperCase()+k.slice(1)}">${Object.keys(o).map(u=>`<option>${u}</option>`).join("")}</optgroup>`).join("")+`<optgroup label="Temperature"><option value="c">°C</option><option value="f">°F</option><option value="k">K</option></optgroup>`;
+
+/* Helpers */
+const ymd=(a,b)=>{let y=b.getFullYear()-a.getFullYear(),m=b.getMonth()-a.getMonth(),d=b.getDate()-a.getDate();if(d<0){m--;d+=new Date(b.getFullYear(),b.getMonth(),0).getDate()}if(m<0){y--;m+=12}return `${y} years, ${m} months, ${d} days`};
+const wc=a=>{let t=a.trim(),w=t?t.split(/\s+/):[];return{w,n:w.length,ch:a.length,ns:a.replace(/\s/g,"").length,s:(t.match(/[^.!?]+[.!?]*/g)||[]).filter(x=>x.trim()).length,p:t?t.split(/\n\s*\n/).length:0}};
+const mins=n=>n<1?"under a minute":Math.max(1,Math.round(n))+" min";
+const W1="One Two Three Four Five Six Seven Eight Nine Ten Eleven Twelve Thirteen Fourteen Fifteen Sixteen Seventeen Eighteen Nineteen".split(" "),W2="Twenty Thirty Forty Fifty Sixty Seventy Eighty Ninety".split(" ");
+const w2=n=>n<20?W1[n-1]||"":W2[n/10-2|0]+(n%10?" "+W1[n%10-1]:"");
+const w3=n=>(n>99?W1[(n/100|0)-1]+" Hundred"+(n%100?" ":""):"")+(n%100?w2(n%100):"");
+function words(n){if(!n)return"Zero";let s=[];for(const[d,nm]of[[1e7,"Crore"],[1e5,"Lakh"],[1e3,"Thousand"]]){let q=Math.floor(n/d);if(q){s.push((q>99?words(q):w2(q))+" "+nm);n%=d}}if(n)s.push(w3(n));return s.join(" ")}
+function parseCSV(s,d){let rows=[],row=[],v="",q=false;for(let i=0;i<s.length;i++){let c=s[i];if(c==='"'&&q&&s[i+1]==='"'){v+='"';i++}else if(c==='"')q=!q;else if(c===d&&!q){row.push(v);v=""}else if(c==="\n"&&!q){row.push(v);rows.push(row);row=[];v=""}else if(c!=="\r")v+=c}row.push(v);rows.push(row);return rows}
+const csvCell=v=>{let s=String(v);return /[",\n;]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+const LW="lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua enim minim veniam quis nostrud exercitation ullamco laboris nisi aliquip ex ea commodo consequat duis aute irure in reprehenderit voluptate velit esse cillum fugiat nulla pariatur".split(" ");
+const OUT=`<div id="res" class="res" hidden><div id="out" class="out" aria-live="polite"></div><button id="cp" class="sec cp">Copy</button></div><p id="nt"></p>`;
+
+/* Focus timer keeps running after the window is closed */
+let ft={left:1500,len:1500,end:0,id:0};const mmss=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+function fshow(){const c=$("#clk");if(c)c.textContent=mmss(ft.left);document.title=ft.id?mmss(ft.left)+" · NEXORA":BASE;const p=$("#fp");if(p)p.textContent=ft.id?"Pause":ft.left<ft.len?"Resume":"Start"}
+function beep(){try{const a=new AudioContext(),o=a.createOscillator();o.connect(a.destination);o.frequency.value=880;o.start();o.stop(a.currentTime+.6)}catch{}navigator.vibrate?.(300)}
+function ftick(){ft.left=Math.max(0,Math.round((ft.end-Date.now())/1e3));if(!ft.left){clearInterval(ft.id);ft.id=0;beep();toast("Time is up");ft.left=ft.len}fshow()}
+function ftoggle(){if(ft.id){clearInterval(ft.id);ft.id=0}else{ft.end=Date.now()+ft.left*1e3;ft.id=setInterval(ftick,250)}fshow()}
+function fset(m){clearInterval(ft.id);ft.id=0;ft.len=ft.left=Math.round(m*60);fshow()}
+
+/* Image tools */
+const imgUI=k=>b=>{b.innerHTML=`<div class="field"><label for="im">Choose an image</label><input id="im" type="file" accept="image/*"></div>`+
+(k==="Image resizer"?`<div class="two"><div class="field"><label for="iw">Width (px)</label><input id="iw" type="number" placeholder="800"></div><div class="field"><label for="ih">Height (px)</label><input id="ih" type="number" placeholder="Auto"></div></div>`:"")+
+(k==="Image compressor"?`<div class="field"><label for="iq">Quality: <span id="qv">70</span>%</label><input id="iq" type="range" min="10" max="95" value="70"></div>`:"")+
+(k==="Image format converter"?`<div class="field"><label for="if">Convert to</label><select id="if"><option value="image/png">PNG</option><option value="image/jpeg">JPEG</option><option value="image/webp">WebP</option></select></div>`:"")+
+`<button class="go" id="ib">${k==="Image to data URL"?"Make data URL":"Process image"}</button>`+OUT;
+const iq=$("#iq");if(iq)iq.oninput=()=>$("#qv").textContent=iq.value;
+$("#ib").onclick=async()=>{const f=$("#im").files[0],o=$("#out");$("#res").hidden=false;$("#cp").hidden=true;o.className="out err";
+if(!f){o.textContent="Choose an image first.";return}
+try{if(k==="Image to data URL"){o.className="out";o.textContent=await new Promise(r=>{let fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(f)});$("#cp").hidden=false;return}
+const bm=await createImageBitmap(f);let w=bm.width,h=bm.height;
+if(k==="Image resizer"){const W=+$("#iw").value,H=+$("#ih").value;if(W&&H){w=W;h=H}else if(W){w=W;h=Math.round(bm.height*W/bm.width)}else if(H){h=H;w=Math.round(bm.width*H/bm.height)}else throw Error("Enter a width or a height.")}
+const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");
+const mime=k==="Image format converter"?$("#if").value:k==="Image compressor"?(f.type==="image/webp"?"image/webp":"image/jpeg"):(f.type==="image/jpeg"||f.type==="image/webp")?f.type:"image/png";
+if(mime==="image/jpeg"){x.fillStyle="#fff";x.fillRect(0,0,w,h)}x.drawImage(bm,0,0,w,h);
+const bl=await new Promise(r=>c.toBlob(r,mime,k==="Image compressor"?$("#iq").value/100:.92)),u=URL.createObjectURL(bl),ext={"image/jpeg":"jpg","image/webp":"webp","image/png":"png"}[mime];
+const d=document.createElement("div");d.innerHTML=`<img class="pv" src="${u}" alt="Preview of the result"><p>${w}×${h} px, ${kb(f.size)} to <b>${kb(bl.size)}</b>${bl.size<f.size?` (${Math.round(100-bl.size/f.size*100)}% smaller)`:""}</p><a class="sec" href="${u}" download="nexora-${esc(f.name.replace(/\.[^.]+$/,""))}.${ext}">Download</a>`;
+o.className="out";o.replaceChildren(d)}catch(e){o.textContent=e.message||"This image could not be read."}}};
+
+/* Tools. f: [id,label,type,placeholder,options,default]. fn returns text, [text,note] or a DOM node. */
+const T=[
+{n:"Calculator",c:"Everyday",i:"＋",d:"Sums with brackets and percentages, like 5000 + 18%.",k:"math sum",f:[["a","Expression","text","(1250 + 750) × 18%"]],fn:v=>fm(calc(v.a))},
+{n:"Age calculator",c:"Everyday",i:"♙",d:"Exact age, days lived and next birthday.",k:"birthday dob",f:[["a","Date of birth","date"]],fn:v=>{let d=new Date(v.a+"T00:00"),n=new Date();n.setHours(0,0,0,0);if(isNaN(d)||d>n)throw Error("Pick a date of birth in the past");let nb=new Date(n.getFullYear(),d.getMonth(),d.getDate());if(nb<n)nb.setFullYear(nb.getFullYear()+1);let g=Math.round((nb-n)/864e5);return `${ymd(d,n)}\n${fm(Math.round((n-d)/864e5))} days lived\n${g?"Next birthday in "+g+" days":"Happy birthday! It is today."}`}},
+{n:"Percentage calculator",c:"Everyday",i:"％",d:"Percent of a number, share, or change.",f:[["m","What do you want to know?","sel","",OPT([["of","X% of Y"],["is","X is what % of Y"],["chg","% change from X to Y"]])],["a","X","number","e.g. 15"],["b","Y","number","e.g. 250"]],fn:v=>{let a=N(v.a,"Enter X"),b=N(v.b,"Enter Y");if(v.m==="of")return `${fm(a)}% of ${fm(b)} = ${fm(a*b/100)}`;if(v.m==="is"){if(!b)throw Error("Y can't be 0");return `${fm(a)} is ${fm(a/b*100)}% of ${fm(b)}`}if(!a)throw Error("X can't be 0");let c=(b-a)/a*100;return `${c>=0?"Increase":"Decrease"} of ${fm(Math.abs(c))}% (${fm(a)} to ${fm(b)})`}},
+{n:"Discount calculator",c:"Everyday",i:"％",d:"Sale price, with an optional second discount.",k:"offer sale",f:[["a","Original price (₹)","number"],["b","Discount (%)","number"],["c","Extra discount (%), optional","number","0"]],fn:v=>{let p=N(v.a,"Enter the price"),d=N(v.b,"Enter the discount"),e=parseFloat(v.c)||0,s=p*(1-d/100)*(1-e/100);return `You pay: ₹${f2(s)}\nYou save: ₹${f2(p-s)} (${fm(p?(p-s)/p*100:0)}% off)`}},
+{n:"EMI calculator",c:"Everyday",i:"₹",d:"Monthly loan payment, total and interest.",k:"loan interest bank",f:[["a","Loan amount (₹)","number"],["b","Yearly interest rate (%)","number","e.g. 9.5"],["c","Tenure (months)","number","e.g. 36"]],fn:v=>{let p=N(v.a,"Enter the loan amount"),r=N(v.b,"Enter the interest rate")/1200,n=N(v.c,"Enter the tenure in months");if(p<=0||n<=0)throw Error("Amount and tenure must be above 0");let e=r?p*r*(1+r)**n/((1+r)**n-1):p/n;return `Monthly EMI: ₹${f2(e)}\nTotal payment: ₹${f2(e*n)}\nTotal interest: ₹${f2(e*n-p)} (${fm((e*n-p)/(e*n)*100)}% of what you pay)`}},
+{n:"Tip splitter",c:"Everyday",i:"↗",d:"Split a bill and tip between people.",f:[["a","Bill amount","number"],["b","Tip (%)","number","10",,10],["c","People","number","2",,2]],fn:v=>{let t=N(v.a,"Enter the bill")*(1+(parseFloat(v.b)||0)/100),p=Math.max(1,parseInt(v.c)||1);return `Total with tip: ${f2(t)}\nEach person pays: ${f2(t/p)}`}},
+{n:"Date difference",c:"Everyday",i:"▦",d:"Days, weeks and weekdays between two dates.",f:[["a","Start date","date"],["b","End date","date"]],fn:v=>{if(!v.a||!v.b)throw Error("Pick both dates");let x=new Date(v.a+"T00:00"),y=new Date(v.b+"T00:00");if(x>y)[x,y]=[y,x];let d=Math.round((y-x)/864e5),wd=0;if(d<4e4)for(let t=new Date(x);t<y;t.setDate(t.getDate()+1)){let g=t.getDay();if(g&&g<6)wd++}return `${ymd(x,y)}\n${fm(d)} days in total (${Math.floor(d/7)} weeks, ${d%7} days)\n${fm(wd)} weekdays, Monday to Friday`}},
+{n:"Unit converter",c:"Everyday",i:"⇄",d:"Length, weight, area (cent, acre), volume, speed, data, time, temperature.",k:"convert cent acre km mile",f:[["a","Value","number"],["f","From","sel","",UO,"km"],["t","To","sel","",UO,"mi"]],fn:v=>{let x=N(v.a,"Enter a value");return `${fm(x)} ${lab(v.f)} = ${fm(conv(x,v.f,v.t))} ${lab(v.t)}`}},
+{n:"GST calculator",c:"Everyday",i:"§",d:"Add or remove GST, with the CGST and SGST split.",k:"tax invoice",f:[["a","Amount (₹)","number"],["r","GST rate (%)","number","18",,18],["m","The amount","sel","",OPT([["add","is before GST (add GST)"],["inc","already includes GST (take it out)"]])]],fn:v=>{let a=N(v.a,"Enter the amount"),r=N(v.r,"Enter the GST rate"),n=v.m==="add"?a:a/(1+r/100),g=n*r/100;return [`Price before GST: ₹${f2(n)}\nCGST (${fm(r/2)}%): ₹${f2(g/2)}\nSGST (${fm(r/2)}%): ₹${f2(g/2)}\nTotal: ₹${f2(n+g)}`,"CGST and SGST apply within one state. Sales between states carry IGST of the same total."]}},
+{n:"Amount in words",c:"Everyday",i:"⁂",d:"Write a rupee amount in words, for cheques and invoices.",k:"cheque lakh crore rupees",f:[["a","Amount (₹)","number","e.g. 123456.50"]],fn:v=>{let x=N(v.a,"Enter an amount");if(x<0||x>=1e14)throw Error("Enter an amount between 0 and 99,99,99,99,99,999");let r=Math.floor(x),p=Math.round((x-r)*100);if(p===100){r++;p=0}return [`Rupees ${words(r)}${p?" and "+words(p)+" Paise":""} Only`,"Written as ₹"+f2(x)]}},
+{n:"BMI calculator",c:"Everyday",i:"⚖",d:"Body mass index from weight and height.",f:[["a","Weight (kg)","number"],["h","Height (cm)","number"]],fn:v=>{let w=N(v.a,"Enter your weight"),h=N(v.h,"Enter your height")/100;if(w<=0||h<=0)throw Error("Values must be above 0");let b=w/h/h;return [`BMI ${b.toFixed(1)}: ${b<18.5?"Underweight":b<25?"Healthy range":b<30?"Overweight":"Obese"}`,"A rough guide for adults. It ignores muscle, age and health. It is not medical advice."]}},
+
+{n:"Word counter",c:"Text",i:"¶",d:"Words, characters, sentences and reading time.",f:[["a","Your text","area"]],fn:v=>{let c=wc(v.a),f={};c.w.forEach(x=>{x=x.toLowerCase().replace(/[^a-z]/g,"");if(x.length>3)f[x]=(f[x]||0)+1});let top=Object.entries(f).sort((a,b)=>b[1]-a[1]).slice(0,5).filter(x=>x[1]>1).map(x=>`${x[0]} (${x[1]})`).join(", ");return `Words: ${c.n}\nCharacters: ${c.ch} (${c.ns} without spaces)\nSentences: ${c.s}, paragraphs: ${c.p}\nReading time: ${mins(c.n/200)}\nSpeaking time: ${mins(c.n/130)}`+(top?`\nMost used: ${top}`:"")}},
+{n:"Case converter",c:"Text",i:"Aa",d:"UPPER, lower, Title, camelCase, snake_case and more.",f:[["a","Input text","area"]],fn:v=>{let a=v.a,w=a.toLowerCase().match(/[a-z0-9]+/g)||[];return [["UPPERCASE",a.toUpperCase()],["lowercase",a.toLowerCase()],["Title Case",a.toLowerCase().replace(/(^|\s)\S/g,x=>x.toUpperCase())],["Sentence case",a.toLowerCase().replace(/(^\s*|[.!?]\s+)(\S)/g,(m,p,c)=>p+c.toUpperCase())],["camelCase",w.map((x,i)=>i?x[0].toUpperCase()+x.slice(1):x).join("")],["snake_case",w.join("_")],["kebab-case",w.join("-")]].map(([l,t])=>l+":\n"+t).join("\n\n")}},
+{n:"Remove extra spaces",c:"Text",i:"␠",d:"Clean repeated spaces and blank lines.",f:[["a","Input text","area"]],fn:v=>v.a.replace(/[ \t]+/g," ").replace(/ ?\n ?/g,"\n").replace(/\n{3,}/g,"\n\n").trim()},
+{n:"Text to slug",c:"Text",i:"#",d:"Make URL-friendly slugs.",f:[["a","Title or phrase","text","My first blog post"]],fn:v=>v.a.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")},
+{n:"Sort lines",c:"Text",i:"↕",d:"Sort a list A to Z, Z to A, by number or length.",f:[["a","One item per line","area"],["m","Order","sel","",OPT([["az","A to Z"],["za","Z to A"],["num","Smallest number first"],["len","Shortest first"]])]],fn:v=>{let l=L(v.a).filter(x=>x.trim());l.sort(v.m==="za"?(x,y)=>y.localeCompare(x):v.m==="num"?(x,y)=>parseFloat(x)-parseFloat(y):v.m==="len"?(x,y)=>x.length-y.length:(x,y)=>x.localeCompare(y,undefined,{numeric:true}));return l.join("\n")}},
+{n:"Duplicate line remover",c:"Text",i:"≡",d:"Remove repeated lines and see how many went.",f:[["a","One item per line","area"],["i","Ignore capital letters","check"]],fn:v=>{let s=new Set,o=[],l=L(v.a).filter(x=>x.trim());for(const x of l){let k=v.i?x.trim().toLowerCase():x.trim();if(!s.has(k)){s.add(k);o.push(x.trim())}}return [o.join("\n"),`${l.length-o.length} duplicates removed, ${o.length} lines left`]}},
+{n:"Find and replace",c:"Text",i:"⌕",d:"Replace text in a passage and count the changes.",f:[["a","Text","area"],["b","Find"],["c","Replace with"],["x","Match capital letters exactly","check",,,1]],fn:v=>{if(!v.b)throw Error("Enter the text to find");let re=new RegExp(v.b.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),v.x?"g":"gi"),n=(v.a.match(re)||[]).length;return [v.a.replace(re,()=>v.c),`${n} replaced`]}},
+{n:"Lorem ipsum",c:"Text",i:"…",d:"Placeholder text for designs and mockups.",g:1,b:"Generate",f:[["a","Paragraphs (1–20)","number","3",,3]],fn:v=>Array.from({length:Math.max(1,Math.min(20,parseInt(v.a)||3))},(_,i)=>{let s=[];for(let j=0;j<4+Math.random()*3|0;j++){let w=Array.from({length:8+Math.random()*8|0},()=>LW[Math.random()*LW.length|0]);w[0]=w[0][0].toUpperCase()+w[0].slice(1);s.push(w.join(" ")+".")}return (i?"":"Lorem ipsum dolor sit amet. ")+s.join(" ")}).join("\n\n")},
+
+{n:"JSON formatter",c:"Developer",i:"{}",d:"Format, minify or check JSON.",f:[["a","JSON","area",'{"name":"NEXORA"}'],["m","Action","sel","",OPT([["pre","Format (pretty)"],["min","Minify"],["chk","Validate only"]])]],fn:v=>{let j;try{j=JSON.parse(v.a)}catch(e){throw Error("Not valid JSON: "+e.message)}if(v.m==="min")return JSON.stringify(j);if(v.m==="chk")return ["Valid JSON",Array.isArray(j)?`An array with ${j.length} items`:j&&typeof j==="object"?`An object with ${Object.keys(j).length} keys`:"A single "+typeof j+" value"];return JSON.stringify(j,null,2)}},
+{n:"Base64 encoder",c:"Developer",i:"64",d:"Encode or decode Base64 text, with Unicode support.",f:[["a","Input","area"],["m","Action","sel","",OPT([["e","Encode"],["d","Decode"]])]],fn:v=>{if(v.m==="e"){let s="";new TextEncoder().encode(v.a).forEach(x=>s+=String.fromCharCode(x));return btoa(s)}try{return new TextDecoder().decode(Uint8Array.from(atob(v.a.trim().replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0)))}catch{throw Error("That is not valid Base64.")}}},
+{n:"URL encoder",c:"Developer",i:"↗",d:"Encode or decode URL components.",f:[["a","Input","area"],["m","Action","sel","",OPT([["e","Encode"],["d","Decode"]])]],fn:v=>{try{return v.m==="e"?encodeURIComponent(v.a):decodeURIComponent(v.a)}catch{throw Error("That text is not valid URL encoding.")}}},
+{n:"UUID generator",c:"Developer",i:"◇",d:"Random UUIDs, up to 100 at a time.",g:1,b:"Generate",f:[["a","How many? (1–100)","number","5",,5]],fn:v=>Array.from({length:Math.max(1,Math.min(100,parseInt(v.a)||1))},()=>crypto.randomUUID()).join("\n")},
+{n:"Password generator",c:"Developer",i:"⚿",d:"Strong random passwords made on your device.",k:"secure",g:1,b:"New password",f:[["a","Length (8–128)","number","20",,20],["s","Include symbols","check",,,1]],fn:v=>{let n=Math.max(8,Math.min(128,parseInt(v.a)||20)),ch="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789"+(v.s?"!@#$%^&*-_=+?":""),o="";while(o.length<n)o+=ch[ri(ch.length)];return [o,`About ${Math.round(n*Math.log2(ch.length))} bits of strength. Look-alike characters are left out.`]}},
+{n:"Hash generator",c:"Developer",i:"⌗",d:"SHA-1, SHA-256, SHA-384 or SHA-512 hashes.",f:[["a","Text to hash","area"],["m","Algorithm","sel","",OPT([["SHA-256","SHA-256"],["SHA-1","SHA-1"],["SHA-384","SHA-384"],["SHA-512","SHA-512"]])]],fn:async v=>Array.from(new Uint8Array(await crypto.subtle.digest(v.m,new TextEncoder().encode(v.a))),x=>x.toString(16).padStart(2,"0")).join("")},
+{n:"HTML entity tool",c:"Developer",i:"<>",d:"Escape or unescape HTML entities.",f:[["a","Input","area"],["m","Action","sel","",OPT([["e","Escape"],["d","Unescape"]])]],fn:v=>{if(v.m==="e")return v.a.replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");let t=document.createElement("textarea");t.innerHTML=v.a;return t.value}},
+{n:"Color picker",c:"Developer",i:"◉",d:"Pick a color and copy its HEX, RGB and HSL.",f:[["a","Pick a color","color",,,"#2b4fd8"]],fn:v=>{let h=v.a,r=parseInt(h.slice(1,3),16),g=parseInt(h.slice(3,5),16),b=parseInt(h.slice(5,7),16),x=[r,g,b].map(q=>q/255),mx=Math.max(...x),mn=Math.min(...x),l=(mx+mn)/2,s=mx==mn?0:(mx-mn)/(1-Math.abs(2*l-1)),H=0;if(mx!=mn)H=mx==x[0]?((x[1]-x[2])/(mx-mn)+6)%6:mx==x[1]?(x[2]-x[0])/(mx-mn)+2:(x[0]-x[1])/(mx-mn)+4;return `HEX  ${h.toUpperCase()}\nRGB  rgb(${r}, ${g}, ${b})\nHSL  hsl(${Math.round(H*60)}, ${Math.round(s*100)}%, ${Math.round(l*100)}%)`}},
+
+{n:"Image resizer",c:"Files",i:"▧",d:"Resize a photo. Leave one side blank to keep the shape.",k:"photo picture",ui:imgUI("Image resizer")},
+{n:"Image compressor",c:"Files",i:"▤",d:"Make a photo smaller in KB and see the saving.",k:"photo reduce size",ui:imgUI("Image compressor")},
+{n:"Image format converter",c:"Files",i:"⇩",d:"Convert images to PNG, JPEG or WebP.",k:"photo png jpg",ui:imgUI("Image format converter")},
+{n:"Image to data URL",c:"Files",i:"▣",d:"Turn an image into a data URL for HTML or CSS.",ui:imgUI("Image to data URL")},
+{n:"QR code maker",c:"Files",i:"▦",d:"QR code for a link or text, with PNG download.",k:"scan barcode",f:[["a","Text or link","text","https://example.com"]],fn:async v=>{if(!window.QRCode)await new Promise((ok,no)=>{let s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js";s.onload=ok;s.onerror=()=>no(Error("The QR library needs internet the first time. Check your connection."));document.head.append(s)});let c=document.createElement("canvas");await QRCode.toCanvas(c,v.a,{width:260,margin:2});let a=document.createElement("a");a.href=c.toDataURL();a.download="nexora-qr.png";a.textContent="Download PNG";a.className="sec";let d=document.createElement("div");d.append(c,a);return d}},
+{n:"Text file maker",c:"Files",i:"＋",d:"Type text and download it as a file.",b:"Download file",f:[["a","Text","area"],["b","File name","text","note.txt",,"note.txt"]],fn:v=>{if(!v.a)throw Error("Write something first");let n=v.b.trim()||"note.txt";if(!/\.\w+$/.test(n))n+=".txt";let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([v.a],{type:"text/plain"}));a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e3);return "Downloaded "+n}},
+{n:"CSV to JSON",c:"Files",i:"⇄",d:"Convert CSV (comma, semicolon or tab) to JSON.",f:[["a","CSV, first row is the header","area"]],fn:v=>{let d=[",",";","\t"].map(x=>[x,(L(v.a)[0].split(x).length)]).sort((a,b)=>b[1]-a[1])[0][0],r=parseCSV(v.a,d).filter(x=>x.some(y=>y.trim())),h=r.shift().map((x,i)=>x.trim()||"col"+(i+1));return [JSON.stringify(r.map(x=>Object.fromEntries(h.map((k,i)=>[k,x[i]??""]))),null,2),`${r.length} rows, ${h.length} columns`]}},
+{n:"JSON to CSV",c:"Files",i:"⇄",d:"Convert a JSON array of objects to CSV.",f:[["a","JSON array of objects","area",'[{"name":"A","qty":2}]']],fn:v=>{let a;try{a=JSON.parse(v.a)}catch(e){throw Error("Not valid JSON: "+e.message)}if(!Array.isArray(a)||!a.length)throw Error("Provide a non-empty array of objects.");let h=[...new Set(a.flatMap(o=>Object.keys(o)))];return [[h.map(csvCell).join(","),...a.map(o=>h.map(k=>csvCell(o[k]??"")).join(","))].join("\n"),`${a.length} rows, ${h.length} columns`]}},
+
+{n:"Focus timer",c:"Planning",i:"◷",d:"Focus and break timer that keeps running in the background.",k:"pomodoro study",ui:b=>{b.innerHTML=`<div id="clk">25:00</div><div class="row"><button class="go" id="fp">Start</button><button class="sec" id="fr">Reset</button></div><p class="hint">Set the length</p><div class="chips">${[[25,"Focus 25"],[50,"Deep work 50"],[5,"Short break 5"],[15,"Long break 15"]].map(([m,l])=>`<button data-m="${m}">${l}</button>`).join("")}</div><p class="hint">You can close this window. The timer keeps going and shows in the browser tab title.</p>`;$("#fp").onclick=ftoggle;$("#fr").onclick=()=>fset(ft.len/60);b.querySelectorAll("[data-m]").forEach(x=>x.onclick=()=>fset(+x.dataset.m));fshow()}},
+{n:"Countdown",c:"Planning",i:"⌛",d:"Live countdown to a date and time.",k:"days left",live:1,f:[["a","Target date and time","datetime-local"]],fn:v=>{let d=new Date(v.a),ms=d-new Date();if(isNaN(d))throw Error("Pick a date and time");if(ms<=0)return "That moment has passed.";let s=Math.floor(ms/1e3);return `${Math.floor(s/86400)} days, ${Math.floor(s/3600)%24} hours\n${Math.floor(s/60)%60} minutes, ${s%60} seconds`}},
+{n:"Daily checklist",c:"Planning",i:"☑",d:"Tick-off task list saved on this device.",k:"todo tasks",ui:b=>{let it=LS.get("todo",[]);b.innerHTML=`<form class="addrow" id="tf"><input id="ti" placeholder="Add a task, then press Enter" autocomplete="off" aria-label="New task"><button class="go">Add</button></form><ul class="tl" id="tl"></ul><div class="row"><button class="sec" id="tc">Clear finished</button><span id="tn" class="hint" style="margin:0"></span></div>`;const d=()=>{LS.set("todo",it);$("#tl").innerHTML=it.map((x,i)=>`<li class="${x.d?"d":""}"><input type="checkbox" data-t="${i}" ${x.d?"checked":""} aria-label="Done"><span>${esc(x.t)}</span><button data-x="${i}" aria-label="Delete task">×</button></li>`).join("")||`<li class="hint">Nothing here yet. Add your first task above.</li>`;$("#tn").textContent=`${it.filter(x=>!x.d).length} left`};
+$("#tf").onsubmit=e=>{e.preventDefault();let t=$("#ti").value.trim();if(t){it.push({t,d:0});$("#ti").value="";d()}};$("#tl").onclick=e=>{let t=e.target.dataset;if(t.x!==undefined)it.splice(+t.x,1);else if(t.t!==undefined)it[+t.t].d=e.target.checked?1:0;else return;d()};$("#tc").onclick=()=>{it=it.filter(x=>!x.d);d()};d()}},
+{n:"Quick notes",c:"Planning",i:"✎",d:"Notes that save as you type, on this device only.",save:1,f:[["a","Your notes","area","Write anything. It saves as you type."]],fn:v=>`${wc(v.a).n} words, saved on this device`},
+{n:"Savings calculator",c:"Planning",i:"$",d:"Grow savings month by month, with optional interest.",f:[["a","Starting amount (₹)","number","1000"],["b","Monthly saving (₹)","number","100"],["c","Months","number","12"],["d","Yearly interest (%), optional","number","0"]],fn:v=>{let p=N(v.a,"Enter the starting amount"),m=N(v.b,"Enter the monthly saving"),n=N(v.c,"Enter the number of months"),r=(parseFloat(v.d)||0)/1200,t=p;for(let i=0;i<n;i++)t=t*(1+r)+m;let put=p+m*n;return `After ${fm(n)} months: ₹${f2(t)}\nYou put in: ₹${f2(put)}\nInterest earned: ₹${f2(t-put)}`}},
+{n:"GPA calculator",c:"Planning",i:"A+",d:"Average grade, with optional credits for each subject.",f:[["a","One subject per line: grade, then credits","area","9 4\n8.5 3\n7 2"]],fn:v=>{let r=v.a.split(/[\n,;]+/).map(x=>x.trim()).filter(Boolean).map(x=>x.split(/\s+/).map(Number)),sg=0,sw=0;for(const [g,w=1] of r){if(!Number.isFinite(g)||!Number.isFinite(w)||w<=0)throw Error("Use numbers only, like “9 4” (grade, credits).");sg+=g*w;sw+=w}return [`Average: ${f2(sg/sw)}`,`${r.length} subjects. A line with only a grade counts as 1 credit.`]}},
+{n:"Reading time",c:"Planning",i:"◉",d:"How long a text takes to read or say aloud.",f:[["a","Your text","area"]],fn:v=>{let n=wc(v.a).n;return `Reading: ${mins(n/200)}\nSpeaking aloud: ${mins(n/130)}\n${fm(n)} words`}},
+{n:"Random picker",c:"Planning",i:"⚄",d:"Pick one item, or shuffle the whole list.",b:"Pick",f:[["a","One choice per line","area","Tea\nCoffee\nJuice"],["s","Shuffle the whole list instead","check"]],fn:v=>{let x=L(v.a).map(y=>y.trim()).filter(Boolean);if(!x.length)throw Error("Add at least one choice.");if(!v.s)return "Selected: "+x[ri(x.length)];for(let i=x.length-1;i>0;i--){let j=ri(i+1);[x[i],x[j]]=[x[j],x[i]]}return x.map((y,i)=>`${i+1}. ${y}`).join("\n")}}
+];
+
+/* Tool window */
+let cur,lv,tm,opener,cat="All",ans=null;
+const fld=([id,l,t="text",ph="",o])=>{const a=`id="f_${id}" data-f="${id}"`;if(t==="check")return `<label class="chk"><input type="checkbox" ${a}>${l}</label>`;return `<div class="field"><label for="f_${id}">${l}</label>${t==="area"?`<textarea ${a} placeholder="${esc(ph)}"></textarea>`:t==="sel"?`<select ${a}>${o}</select>`:`<input ${a} type="${t}" placeholder="${esc(ph)}"${t==="number"?' inputmode="decimal" step="any"':""}>`}</div>`};
+function openTool(i){cur=T[i];opener=document.activeElement;let r=LS.get("rec",[]).filter(x=>x!==cur.n);r.unshift(cur.n);LS.set("rec",r.slice(0,6));
+$("#mc").textContent=cur.c;$("#mt").textContent=cur.n;$("#mdsc").textContent=cur.d;const b=$("#mb");
+if(cur.ui)cur.ui(b);else{
+b.innerHTML=cur.f.map(fld).join("")+(cur.b?`<button class="go" id="go">${cur.b}</button>`:"")+OUT;
+cur.f.forEach(([id,,t,,,d])=>{if(d!==undefined){let e=$("#f_"+id);t==="check"?e.checked=!!d:e.value=d}});
+const sv=cur.save&&LS.get("s-"+cur.n);if(sv)for(const k in sv)$("#f_"+k).value=sv[k];
+const k0=(cur.f.find(x=>!["sel","check"].includes(x[2]))||[])[0];
+const go=async()=>{const v={};b.querySelectorAll("[data-f]").forEach(e=>v[e.dataset.f]=e.type==="checkbox"?e.checked:e.value);if(cur.save)LS.set("s-"+cur.n,v);
+const bx=$("#res"),o=$("#out"),nt=$("#nt");if(!cur.b&&!cur.g&&k0&&!v[k0].trim()){bx.hidden=true;nt.textContent="";return}
+try{let r=await cur.fn(v),note="";if(Array.isArray(r))[r,note]=r;o.className="out";r instanceof Node?o.replaceChildren(r):o.textContent=r;$("#cp").hidden=r instanceof Node;nt.textContent=note}
+catch(e){o.className="out err";o.textContent=e.message||"Something went wrong";$("#cp").hidden=true;nt.textContent=""}bx.hidden=false};
+if(cur.b)$("#go").onclick=go;else b.oninput=b.onchange=()=>{clearTimeout(tm);tm=setTimeout(go,150)};
+if(!cur.b||cur.g)go();if(cur.live)lv=setInterval(go,1e3)}
+$("#md").hidden=false;(b.querySelector("input,textarea,select,button")||$("#cl")).focus()}
+function closeTool(){$("#md").hidden=true;clearInterval(lv);$("#mb").innerHTML="";cur=null;opener?.focus();render()}
+$("#mb").addEventListener("click",e=>{if(e.target.id==="cp")cp($("#out").textContent)});
+$("#cl").onclick=closeTool;$("#md").onclick=e=>{if(e.target.id==="md")closeTool()};
+$("#md").addEventListener("keydown",e=>{if(e.key!=="Tab")return;const f=$$("#mp button,#mp input,#mp select,#mp textarea,#mp a[href]").filter(x=>!x.disabled&&x.offsetParent);if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}});
+
+/* Home: search box, answers, list */
+function omni(){const q=$("#q").value.trim();ans=null;
+if(q)try{const m=q.match(/^(-?[\d.,]+)\s*([a-z°\/]+)\s*(?:to|in|into|=|>)\s*([a-z°\/]+)$/i);
+if(m){const f=nu(m[2]),t=nu(m[3]);if(K.has(f)&&K.has(t)){const x=parseFloat(m[1].replace(/,/g,""));ans=[`${fm(conv(x,f,t))} ${lab(t)}`,`${fm(x)} ${lab(f)} =`]}}
+else if(/^[\d\s+\-*/().%^,×÷]+$/.test(q)&&/[+\-*/%^×÷]/.test(q.slice(1)))ans=[fm(calc(q)),q+" ="]}catch{}
+$("#ans").hidden=!ans;if(ans){$("#av").textContent=ans[0];$("#ae").textContent=ans[1]}render()}
+function render(){const q=$("#q").value.trim().toLowerCase(),fav=LS.get("fav",[]),rec=LS.get("rec",[]);
+const l=T.map((t,i)=>[t,i]).filter(([t])=>(cat==="All"||t.c===cat)&&(ans||!q||(t.n+" "+t.d+" "+t.c+" "+(t.k||"")).toLowerCase().includes(q)));
+$("#grid").innerHTML=l.length?l.map(([t,i])=>{const on=fav.includes(t.n);return `<div class="tool"><button class="open" data-i="${i}"><span class="gl" aria-hidden="true">${esc(t.i)}</span><span><b>${t.n}</b><small>${t.d}</small></span></button><button class="star ${on?"on":""}" data-s="${t.n}" aria-pressed="${on}" aria-label="Pin ${t.n} to shortcuts">${on?"★":"☆"}</button></div>`}).join(""):`<p style="grid-column:1/-1;color:var(--mu);padding:30px 0">Nothing matches “${esc(q)}”. Try a shorter word, like “image”, “loan” or “text”.</p>`;
+$("#st").textContent=q&&!ans?`Results for “${$("#q").value.trim()}”`:cat==="All"?"All tools":cat+" tools";$("#rc").textContent=`${l.length} of ${T.length} tools`;
+const nm=[...fav,...rec.filter(x=>!fav.includes(x))].slice(0,8);$("#sc").hidden=!nm.length;$("#sl").innerHTML=nm.map(n=>`<button data-n="${n}">${fav.includes(n)?"★ ":""}${n}</button>`).join("")}
+$("#grid").onclick=e=>{const o=e.target.closest(".open"),s=e.target.closest(".star");if(o)openTool(+o.dataset.i);if(s){const n=s.dataset.s;let f=LS.get("fav",[]);f=f.includes(n)?f.filter(x=>x!==n):[...f,n];LS.set("fav",f);render();toast(f.includes(n)?"Pinned "+n:"Unpinned "+n);$(`[data-s="${n}"]`)?.focus()}};
+$("#sl").onclick=e=>{const b=e.target.closest("[data-n]");if(b)openTool(T.findIndex(t=>t.n===b.dataset.n))};
+$("#tabs").innerHTML=["All","Everyday","Text","Developer","Files","Planning"].map((c,i)=>`<button data-c="${c}" aria-pressed="${!i}">${c}</button>`).join("");
+$("#tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.c;$$("#tabs button").forEach(x=>x.setAttribute("aria-pressed",x===b));render()};
+$("#q").oninput=omni;$("#q").onkeydown=e=>{if(e.key==="Enter"){if(ans)cp(ans[0]);else if($("#q").value.trim())$("#grid .open")?.click()}if(e.key==="Escape"&&$("#q").value){$("#q").value="";omni()}};
+$("#ac").onclick=()=>ans&&cp(ans[0]);
+$$(".try button").forEach(b=>b.onclick=()=>{$("#q").value=b.dataset.q;omni();$("#q").focus()});
+addEventListener("keydown",e=>{const t=e.target.tagName;if(!$("#md").hidden){if(e.key==="Escape")closeTool();return}if((e.key==="/"&&!/INPUT|TEXTAREA|SELECT/.test(t))||((e.ctrlKey||e.metaKey)&&e.key==="k")){e.preventDefault();$("#q").focus()}});
+if(LS.get("dark",matchMedia("(prefers-color-scheme:dark)").matches))document.body.classList.add("dark");
+$("#th").onclick=()=>LS.set("dark",document.body.classList.toggle("dark"));
+$("#yr").textContent=new Date().getFullYear();render();
+let deferred;addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;$("#ins").hidden=false});$("#ins").onclick=async()=>{if(deferred){deferred.prompt();deferred=null}};
+</script></body></html>
